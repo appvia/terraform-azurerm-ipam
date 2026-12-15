@@ -1,7 +1,7 @@
 # Tasks: [FEATURE NAME]
 
-**Spec**: `specs/[REQ-NNNN-slug]/spec.md`
-**Design**: `specs/[REQ-NNNN-slug]/plan.md`
+**Spec**: `specs/[REQ-NNNNNN-slug]/spec.md`
+**Design**: `specs/[REQ-NNNNNN-slug]/plan.md`
 **Requirement risk**: [low | medium | high]
 
 <!--
@@ -14,8 +14,12 @@
   - One ```yaml block per Feature, Story or Enabler, with exactly these keys:
     kind, title, parent, repo, area, size, autonomy, risk, spec_path,
     what_to_build, acceptance, constraints, test_expectations, hints, depends_on
+  - executor (required for Story and Enabler): implementer-low | implementer-high.
+    Never set it on a Feature. implementer-low only for XS or S work
+    confined to one module, with no new public contract and no concurrency or
+    security logic; otherwise implementer-high.
   - kind: feature | story | enabler. Titles are unique in the file.
-  - parent: a Feature's parent is the Requirement id (REQ-NNNN); a Story's or
+  - parent: a Feature's parent is the Requirement id (REQ-NNNNNN); a Story's or
     Enabler's parent is the title of a Feature block in this file.
   - repo: owner/name. One repo per Story; a change to two repos is two Stories.
   - size: XS | S | M | L | XL; Stories and Enablers are M or smaller.
@@ -27,7 +31,11 @@
   Each Story and Enabler key feeds one section of the Story issue:
   spec_path and acceptance ids -> Spec, what_to_build -> What to build,
   acceptance -> Acceptance criteria, constraints -> Constraints,
-  test_expectations -> Test expectations, hints -> Hints, depends_on -> Depends on.
+  test_expectations -> Test expectations, hints -> Hints, depends_on -> GitHub Blocked by links (not a body section).
+  - Each test_expectations entry names its ACs and proof kind (constitution
+    C-II.1): "AC-n test: ..." for behaviour, "AC-n check: ..." for a document's
+    structure (a CI link, path or schema check), "AC-n review: ..." for what a
+    spec, ADR or runbook says. Documentation-only work needs no new tests.
   Replace the example blocks below; keep the shape.
 -->
 
@@ -36,13 +44,13 @@
 ```yaml
 kind: feature
 title: Tenant admins manage their own users
-parent: REQ-0042
+parent: REQ-000042
 repo: appvia/example-specs
 area: tenants
 size: L
 autonomy: Agent-led
 risk: medium
-spec_path: specs/REQ-0042-tenant-self-service/spec.md
+spec_path: specs/REQ-000042-tenant-self-service/spec.md
 what_to_build: Tenant admins can invite, list and remove users in their own tenant without a support ticket.
 acceptance:
   - AC-1
@@ -62,17 +70,18 @@ title: Add a tenant role to the user model
 parent: Tenant admins manage their own users
 repo: appvia/example-api
 area: tenants
+executor: implementer-low
 size: S
 autonomy: Agent-led
 risk: medium
-spec_path: specs/REQ-0042-tenant-self-service/spec.md
+spec_path: specs/REQ-000042-tenant-self-service/spec.md
 what_to_build: Users carry a tenant role of admin or member, defaulting to member for existing users.
 acceptance:
   - "AC-3: Given an existing user, when the migration runs, then their role is member"
 constraints:
   - Migration is backwards compatible; no downtime
 test_expectations:
-  - Integration test runs the migration on a seeded synthetic database
+  - "AC-3 test: integration test runs the migration on a seeded synthetic database"
 hints:
   - src/users/model.ts
   - decisions/ADR-0003-tenant-roles.md
@@ -87,10 +96,11 @@ title: Only tenant admins can invite users
 parent: Tenant admins manage their own users
 repo: appvia/example-api
 area: tenants
+executor: implementer-high
 size: M
 autonomy: Agent-led
 risk: medium
-spec_path: specs/REQ-0042-tenant-self-service/spec.md
+spec_path: specs/REQ-000042-tenant-self-service/spec.md
 what_to_build: A tenant admin can invite a user by email; a member who tries gets a clear refusal and nothing is stored.
 acceptance:
   - "AC-1: Given a tenant admin, when they invite a user, then the user is listed as invited"
@@ -99,8 +109,8 @@ constraints:
   - Honour contracts/tenant.yaml; no response shape changes
   - "NFR-1: p95 invite latency at most 300 ms"
 test_expectations:
-  - Unit tests for the role check
-  - API test per AC
+  - "AC-1, AC-2 test: unit tests for the role check"
+  - "AC-1, AC-2 test: one API test per AC"
 hints:
   - src/tenants/invite.ts
   - src/auth/roles.ts
