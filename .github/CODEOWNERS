@@ -2,4 +2,9 @@
 # Managed by appvia/agentic-delivery (repo-sync). Lines outside this block are yours.
 * @appvia/terraform-azurerm-ipam-delivery
 specs/** @appvia/terraform-azurerm-ipam-product-owners @appvia/terraform-azurerm-ipam-tech-leads
+openspec/specs/** @appvia/terraform-azurerm-ipam-tech-leads
+openspec/changes/** @appvia/terraform-azurerm-ipam-product-owners
+openspec/changes/**/design.md @appvia/terraform-azurerm-ipam-tech-leads
+openspec/changes/**/threat-model.md @appvia/terraform-azurerm-ipam-tech-leads
+openspec/changes/**/tasks.md @appvia/terraform-azurerm-ipam-product-owners @appvia/terraform-azurerm-ipam-tech-leads
 # END agentic-delivery
