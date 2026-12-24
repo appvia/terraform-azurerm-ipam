@@ -7,7 +7,7 @@ description: Use when proving a PR meets its acceptance criteria. Maps each cite
 
 ## Choose the proof
 
-Read C-II.1, C-II.2 and C-II.6 in the constitution before choosing a proof or writing a test: `/tmp/gh-aw/constitution.md` when it exists (the control plane's copy), else `openspec/constitution.md`. C-II.1 gives each acceptance criterion one proof, of one of four kinds: `test`, `check`, `review` or `inspection`. C-II.6 says which tests prove nothing. This skill does not restate those rules.
+Read C-II.1, C-II.2, C-II.6 and C-II.7 in the constitution before choosing a proof or writing a test: `/tmp/agentic/constitution.md` when it exists (the control plane's copy), else `openspec/constitution.md`. The Story's Test expectations name the proof kind of each acceptance criterion (C-II.7); a Bug has none, so take it from C-II.1. C-II.6 says which tests prove nothing. This skill does not restate those rules.
 
 A Story that only changes documentation can need no new tests at all. Say so under F3 rather than inventing one.
 
